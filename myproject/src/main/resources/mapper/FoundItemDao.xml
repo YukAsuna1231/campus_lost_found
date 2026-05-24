@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="myproject.dao.FoundItemDao">
+
+    <resultMap type="myproject.entity.FoundItemEntity" id="foundItemMap">
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="itemName" column="item_name"/>
+        <result property="itemCategory" column="item_category"/>
+        <result property="pickupLocation" column="pickup_location"/>
+        <result property="pickupTime" column="pickup_time"/>
+        <result property="claimLocation" column="claim_location"/>
+        <result property="contactInformation" column="contact_information"/>
+        <result property="detailDescription" column="detail_description"/>
+        <result property="claimRequirement" column="claim_requirement"/>
+        <result property="photo" column="photo"/>
+        <result property="photos" column="photos"/>
+        <result property="status" column="status"/>
+        <result property="reviewReply" column="review_reply"/>
+        <result property="reviewerId" column="reviewer_id"/>
+        <result property="reviewerName" column="reviewer_name"/>
+        <result property="userid" column="userid"/>
+        <result property="username" column="username"/>
+        <result property="claimedByUserid" column="claimed_by_userid"/>
+        <result property="claimedByUsername" column="claimed_by_username"/>
+        <result property="claimedTime" column="claimed_time"/>
+        <result property="addtime" column="addtime"/>
+        <result property="updatetime" column="updatetime"/>
+        <result property="details" column="details"/>
+        <result property="isTop" column="is_top"/>
+    </resultMap>
+    <select id="selectValue" resultType="java.util.Map">
+        SELECT ${params.xColumn}, sum(${params.yColumn}) total FROM found_item
+        <where>${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+        limit 10
+    </select>
+    <select id="selectTimeStatValue" resultType="java.util.Map">
+        <if test='params.timeStatType == "日"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) found_item
+            FROM found_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test='params.timeStatType == "月"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) found_item FROM
+            found_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test='params.timeStatType == "年"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) found_item FROM
+            found_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+        order by ${params.xColumn}
+    </select>
+    <select id="selectGroup" resultType="java.util.Map">
+        SELECT ${params.column} , count(1) found_item FROM found_item
+        <where>${ew.sqlSegment}</where>
+        group by ${params.column}
+        limit 10
+    </select>
+</mapper>

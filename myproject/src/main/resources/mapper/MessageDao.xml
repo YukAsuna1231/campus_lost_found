@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="myproject.dao.MessageDao">
+
+    <resultMap type="myproject.entity.MessageEntity" id="messageMap">
+        <result property="id" column="id"/>
+        <result property="fromId" column="from_id"/>
+        <result property="toId" column="to_id"/>
+        <result property="type" column="type"/>
+        <result property="contentType" column="content_type"/>
+        <result property="contentId" column="content_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="username" column="username"/>
+        <result property="avatarurl" column="avatarurl"/>
+
+    </resultMap>
+    <sql id="selectFields">
+        `id`
+        , `from_id`, `to_id`, `type`, `content_type`, `content_id`, `content`, `create_time`, `update_time`, `username`, `avatarurl`
+    </sql>
+    <select id="listMessage" resultType="myproject.common.entity.Message">
+        select * from (
+        select
+        <include refid="selectFields"/>
+        from `message`
+        where type = #{type} and `update_time` &lt; #{updateTime} and
+        (to_id = #{toId}
+        <if test="type == 0">
+            and from_id = #{fromId}
+            or from_id = #{toId} and to_id = #{fromId}
+        </if>
+        )
+        order by update_time desc
+        limit 0, #{count}
+        ) as ms
+        order by ms.update_time;
+    </select>
+    <select id="historyUserID" resultType="myproject.vo.MessageVO">
+        SELECT t.from_id fromId,
+               t.username name,
+               t.avatarurl
+        FROM (
+                 -- 子查询：按from_id分组，获取每个发送人的最新消息时间
+                 SELECT from_id,
+                        MAX(create_time) AS latest_time -- 最新消息时间
+                 FROM message
+                 WHERE to_id = #{userId}
+                 GROUP BY from_id) AS g
+-- 关联原表，获取最新时间对应的用户名和头像
+                 JOIN message t
+                      ON g.from_id = t.from_id
+                          AND g.latest_time = t.create_time
+                          AND t.to_id = #{userId};
+    </select>
+
+</mapper>

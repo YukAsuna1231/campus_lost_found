@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+.idea/
+.vscode/
+.hbuilderx/
+
+dump.rdb
+
+behind/dist/
+behind/node_modules/
+uniapp/dist/
+uniapp/node_modules/
+myproject/target/

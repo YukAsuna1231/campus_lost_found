@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="myproject.dao.LostItemDao">
+
+    <resultMap type="myproject.entity.LostItemEntity" id="lostItemMap">
+        <result property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="itemName" column="item_name"/>
+        <result property="itemCategory" column="item_category"/>
+        <result property="lostLocation" column="lost_location"/>
+        <result property="lostTime" column="lost_time"/>
+        <result property="contactInformation" column="contact_information"/>
+        <result property="featureDescription" column="feature_description"/>
+        <result property="detailDescription" column="detail_description"/>
+        <result property="rewardDescription" column="reward_description"/>
+        <result property="photo" column="photo"/>
+        <result property="photos" column="photos"/>
+        <result property="status" column="status"/>
+        <result property="reviewReply" column="review_reply"/>
+        <result property="reviewerId" column="reviewer_id"/>
+        <result property="reviewerName" column="reviewer_name"/>
+        <result property="userid" column="userid"/>
+        <result property="username" column="username"/>
+        <result property="addtime" column="addtime"/>
+        <result property="updatetime" column="updatetime"/>
+    </resultMap>
+
+    <select id="selectValue" resultType="java.util.Map">
+        SELECT ${params.xColumn}, sum(${params.yColumn}) total FROM lost_item
+        <where>${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+        limit 10
+    </select>
+
+    <select id="selectTimeStatValue" resultType="java.util.Map">
+        <if test='params.timeStatType == "日"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) lost_item
+            FROM lost_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test='params.timeStatType == "月"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) lost_item
+            FROM lost_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test='params.timeStatType == "年"'>
+            SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) lost_item
+            FROM lost_item
+            <where>${ew.sqlSegment}</where>
+            group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+        order by ${params.xColumn}
+    </select>
+
+    <select id="selectGroup" resultType="java.util.Map">
+        SELECT ${params.column} , count(1) lost_item FROM lost_item
+        <where>${ew.sqlSegment}</where>
+        group by ${params.column}
+        limit 10
+    </select>
+</mapper>

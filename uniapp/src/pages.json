@@ -1,0 +1,252 @@
+{
+    "pages": [
+        {
+            "path": "pages/Index/index",
+            "style": {
+                "navigationBarTitleText": "首页",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Search/index",
+            "style": {
+                "navigationBarTitleText": "搜索",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Mine/index",
+            "style": {
+                "navigationBarTitleText": "我的",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/MyProfile/index",
+            "style": {
+                "navigationBarTitleText": "我的资料",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Announcement/index",
+            "style": {
+                "navigationBarTitleText": "公告",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/AnnouncementMessage/index",
+            "style": {
+                "navigationBarTitleText": "公告详情",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/AboutUs/index",
+            "style": {
+                "navigationBarTitleText": "关于我们",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Setting/index",
+            "style": {
+                "navigationBarTitleText": "设置",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/EditPassword/index",
+            "style": {
+                "navigationBarTitleText": "修改密码",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Login/index",
+            "style": {
+                "navigationBarTitleText": "登录",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Register/index",
+            "style": {
+                "navigationBarTitleText": "注册",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/LostpropertyinformationClassify/index",
+            "style": {
+                "navigationBarTitleText": "寻物信息",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/Lostpropertyinformation/list",
+            "style": {
+                "navigationBarTitleText": "寻物列表",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/Lostpropertyinformation/create",
+            "style": {
+                "navigationBarTitleText": "寻物信息",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/Lostpropertyinformation/index",
+            "style": {
+                "navigationBarTitleText": "寻物信息",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/LostItem/index",
+            "style": {
+                "navigationBarTitleText": "寻物详情",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/LostItem/list",
+            "style": {
+                "navigationBarTitleText": "我的寻物",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/LostItem/create",
+            "style": {
+                "navigationBarTitleText": "发布寻物",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/LostCenter/index",
+            "style": {
+                "navigationBarTitleText": "寻物",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/FoundCenter/index",
+            "style": {
+                "navigationBarTitleText": "拾物",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/Claimtheitem/create",
+            "style": {
+                "navigationBarTitleText": "寻物认领",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Pages/Claimtheitem/index",
+            "style": {
+                "navigationBarTitleText": "寻物认领",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/Community/index",
+            "style": {
+                "navigationBarTitleText": "论坛",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/CommunityDetails/index",
+            "style": {
+                "navigationBarTitleText": "帖子详情",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/CommunityCreate/index",
+            "style": {
+                "navigationBarTitleText": "发布帖子",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/CommunityMy/index",
+            "style": {
+                "navigationBarTitleText": "我的帖子",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        },
+        {
+            "path": "pages/CustomerService/index",
+            "style": {
+                "navigationBarTitleText": "客服",
+                "navigationBarBackgroundColor": "#e8f7fb",
+                "navigationBarTextStyle": "black"
+            }
+        }
+    ],
+    "tabBar": {
+        "color": "#6b8793",
+        "selectedColor": "#4fb2bf",
+        "borderStyle": "white",
+        "backgroundColor": "#fbfffe",
+        "list": [
+            {
+                "pagePath": "pages/Index/index",
+                "iconPath": "static/images/tabbar/index.png",
+                "selectedIconPath": "static/images/tabbar/index_.png",
+                "text": "首页"
+            },
+            {
+                "pagePath": "pages/Pages/LostpropertyinformationClassify/index",
+                "iconPath": "static/images/tabbar/all.png",
+                "selectedIconPath": "static/images/tabbar/all_.png",
+                "text": "寻物信息"
+            },
+            {
+                "pagePath": "pages/Mine/index",
+                "iconPath": "static/images/tabbar/mine.png",
+                "selectedIconPath": "static/images/tabbar/mine_.png",
+                "text": "我的"
+            }
+        ]
+    },
+    "globalStyle": {
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "uni-app",
+        "navigationBarBackgroundColor": "#e8f7fb",
+        "backgroundColor": "#f6fcfc"
+    }
+}
