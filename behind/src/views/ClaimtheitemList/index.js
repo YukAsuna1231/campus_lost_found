@@ -1,49 +1,49 @@
 export const columns = [
     {
-        title: "鐗╁搧鍚嶇О",
+        title: "物品名称",
         dataIndex: "foundItemTitle",
         key: "foundItemTitle",
         align: "center"
     },
     {
-        title: "璁ら浜?",
+        title: "认领人",
         dataIndex: "username",
         key: "username",
         align: "center"
     },
     {
-        title: "韬唤璇佸彿",
+        title: "身份证号",
         dataIndex: "identityCard",
         key: "identityCard",
         align: "center"
     },
     {
-        title: "瀹℃牳鐘舵€?",
+        title: "审核状态",
         dataIndex: "status",
         key: "status",
         align: "center"
     },
     {
-        title: "瀹℃牳浜?",
+        title: "审核人",
         dataIndex: "reviewerName",
         key: "reviewerName",
         align: "center"
     },
     {
-        title: "瀹℃牳鍥炲",
+        title: "审核回复",
         dataIndex: "reviewReply",
         key: "reviewReply",
         align: "center"
     },
     {
-        title: "鑱旂郴鏂瑰紡",
+        title: "联系方式",
         dataIndex: "contactInformation",
         key: "contactInformation",
         align: "center"
     },
     {
         width: 220,
-        title: "鎿嶄綔",
+        title: "操作",
         fixed: "right",
         dataIndex: "opera",
         align: "center"

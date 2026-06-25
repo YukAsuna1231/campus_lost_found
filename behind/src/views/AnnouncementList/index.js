@@ -1,31 +1,31 @@
 export const columns = [
     {
-        title: '鏍囬',
+        title: '标题',
         dataIndex: 'title',
         key: 'title',
         align: 'center',
     },
     {
-        title: '鍙戝竷绠＄悊鍛榠D',
+        title: '发布管理员ID',
         dataIndex: 'adminid',
         key: 'adminid',
         align: 'center',
     },
     {
-        title: '鍙戝竷绠＄悊鍛樿处鍙?',
+        title: '发布管理员账号',
         dataIndex: 'adminusername',
         key: 'adminusername',
         align: 'center',
     },
     {
-        title: '鏂囨鍥?',
+        title: '文档图',
         dataIndex: 'picture',
         key: 'picture',
         align: 'center',
     },
 
     {
-        title: '鎿嶄綔',
+        title: '操作',
         dataIndex: 'opera',
         align: 'center'
     }

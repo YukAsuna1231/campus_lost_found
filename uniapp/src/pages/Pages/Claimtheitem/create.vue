@@ -2,52 +2,52 @@
 	<view class="claim-page">
 		<scroll-view class="content-scroll" scroll-y>
 			<view class="hero-card">
-				<text class="hero-kicker">璁ら鐢宠</text>
-				<text class="hero-title">{{ isEdit ? '缂栬緫璁ら鐢宠' : '鎻愪氦璁ら鐢宠' }}</text>
-				<text class="hero-desc">璁ら瀵硅薄宸查攣瀹氾紝璇疯ˉ鍏呰棰嗗師鍥犮€佽韩浠借瘉鍙峰拰鑱旂郴鏂瑰紡锛屼究浜庡彂甯冭€呭鏍搞€?/text>
+				<text class="hero-kicker">认领申请</text>
+				<text class="hero-title">{{ isEdit ? '编辑认领申请' : '提交认领申请' }}</text>
+				<text class="hero-desc">认领对象已锁定，请补充认领原因、身份证号和联系方式，便于发布者审核。</text>
 			</view>
 
 			<view class="form-card">
 				<uv-form ref="formRef" :model="formData" :rules="formRules" labelPosition="top" labelWidth="100">
-					<uv-form-item label="璁ら鐗╁搧" prop="found_item_title" borderBottom>
+					<uv-form-item label="认领物品" prop="found_item_title" borderBottom>
 						<uv-input v-model="formData.found_item_title" disabled border="none"></uv-input>
 					</uv-form-item>
 
-					<uv-form-item label="璁ら浜?" prop="username" borderBottom>
+					<uv-form-item label="认领人" prop="username" borderBottom>
 						<uv-input v-model="formData.username" disabled border="none"></uv-input>
 					</uv-form-item>
 
-					<uv-form-item label="韬唤璇佸彿" prop="identity_card" borderBottom>
+					<uv-form-item label="身份证号" prop="identity_card" borderBottom>
 						<uv-input
 							v-model="formData.identity_card"
-							placeholder="璇疯緭鍏?5鎴?8浣嶈韩浠借瘉鍙?"
+							placeholder="请输入15或18位身份证号"
 							border="none"
 							clearable
 							type="idcard"
 						></uv-input>
 					</uv-form-item>
 
-					<uv-form-item label="鑱旂郴鏂瑰紡" prop="contact_information" borderBottom>
+					<uv-form-item label="联系方式" prop="contact_information" borderBottom>
 						<uv-input
 							v-model="formData.contact_information"
-							placeholder="璇疯緭鍏ユ墜鏈哄彿鎴栧井淇″彿"
+							placeholder="请输入手机号或微信号"
 							border="none"
 							clearable
 						></uv-input>
 					</uv-form-item>
 
-					<uv-form-item label="璁ら鍘熷洜" prop="claim_reason" borderBottom>
+					<uv-form-item label="认领原因" prop="claim_reason" borderBottom>
 						<uv-textarea
 							v-model="formData.claim_reason"
-							placeholder="璇锋弿杩颁綘鑳借瘉鏄庣墿鍝佸綊灞炵殑淇℃伅锛屼緥濡傛椂闂淬€佸湴鐐广€佺墿鍝佺壒寰佺瓑"
+							placeholder="请描述你能证明物品归属的信息，例如时间、地点、物品特征等"
 							border="none"
 						></uv-textarea>
 					</uv-form-item>
 
-					<uv-form-item label="琛ュ厖璇存槑" prop="qualification_note" borderBottom>
+					<uv-form-item label="补充说明" prop="qualification_note" borderBottom>
 						<uv-textarea
 							v-model="formData.qualification_note"
-							placeholder="鍙€夊～鍐欐洿澶氳瘉鏄庢潗鏂欒鏄?"
+							placeholder="可选填写更多证明材料说明"
 							border="none"
 						></uv-textarea>
 					</uv-form-item>
@@ -56,7 +56,7 @@
 		</scroll-view>
 
 		<view class="bottom-action">
-			<uv-button type="primary" shape="square" :text="isEdit ? '淇濆瓨淇敼' : '鎻愪氦璁ら'" @click="onSubmit"></uv-button>
+			<uv-button type="primary" shape="square" :text="isEdit ? '保存修改' : '提交认领'" @click="onSubmit"></uv-button>
 		</view>
 
 		<uv-notify ref="notifyRef"></uv-notify>
@@ -76,18 +76,18 @@ const notifyRef = ref(null);
 const isEdit = ref(false);
 
 const STATUS_PENDING = 'PENDING_REVIEW';
-const FOUND_PENDING = '璁ら瀹℃牳涓?';
+const FOUND_PENDING = '认领审核中';
 const isSuccess = (code) => String(code) === '0';
 
 const identityCardValidator = (rule, value, callback) => {
 	if (!value) {
-		callback(new Error('璇峰～鍐欒韩浠借瘉鍙?'));
+		callback(new Error('请填写身份证号'));
 		return;
 	}
 	const normalized = String(value).trim().toUpperCase();
 	const reg = /^(^\d{15}$)|(^\d{17}(\d|X)$)$/;
 	if (!reg.test(normalized)) {
-		callback(new Error('璇疯緭鍏ユ纭殑韬唤璇佸彿'));
+		callback(new Error('请输入正确的身份证号'));
 		return;
 	}
 	callback();
@@ -110,13 +110,13 @@ const formRules = reactive({
 	found_item_title: {
 		type: 'string',
 		required: true,
-		message: '璁ら瀵硅薄涓嶈兘涓虹┖',
+		message: '认领对象不能为空',
 		trigger: ['blur', 'change']
 	},
 	identity_card: [
 		{
 			required: true,
-			message: '璇峰～鍐欒韩浠借瘉鍙?',
+			message: '请填写身份证号',
 			trigger: ['blur', 'change']
 		},
 		{
@@ -127,13 +127,13 @@ const formRules = reactive({
 	contact_information: {
 		type: 'string',
 		required: true,
-		message: '璇峰～鍐欒仈绯绘柟寮?',
+		message: '请填写联系方式',
 		trigger: ['blur', 'change']
 	},
 	claim_reason: {
 		type: 'string',
 		required: true,
-		message: '璇峰～鍐欒棰嗗師鍥?',
+		message: '请填写认领原因',
 		trigger: ['blur', 'change']
 	}
 });
@@ -151,7 +151,7 @@ const syncFoundItemStatus = async (statusText) => {
 			false
 		);
 	} catch (error) {
-		console.error('鍚屾鎷涢鐘舵€佸け璐?', error);
+		console.error('同步招领状态失败', error);
 	}
 };
 
@@ -167,7 +167,7 @@ const loadCurrentUser = async () => {
 			formData.contact_information = data?.phone || data?.email || '';
 		}
 	} catch (error) {
-		console.error('鑾峰彇褰撳墠鐢ㄦ埛淇℃伅澶辫触:', error);
+		console.error('获取当前用户信息失败:', error);
 	}
 };
 
@@ -199,13 +199,13 @@ const onSubmit = () => {
 			try {
 				const { code } = await request.post(`/claim_application/${formData.id ? 'update' : 'save'}`, payload);
 				if (!isSuccess(code)) {
-					return uni.showToast({ title: isEdit.value ? '淇濆瓨澶辫触' : '鎻愪氦澶辫触', icon: 'none' });
+					return uni.showToast({ title: isEdit.value ? '保存失败' : '提交失败', icon: 'none' });
 				}
 
 				await syncFoundItemStatus(FOUND_PENDING);
 
 				uni.showToast({
-					title: isEdit.value ? '淇濆瓨鎴愬姛' : '鎻愪氦鎴愬姛',
+					title: isEdit.value ? '保存成功' : '提交成功',
 					icon: 'success',
 					success: () => {
 						setTimeout(() => {
@@ -218,12 +218,12 @@ const onSubmit = () => {
 					}
 				});
 			} catch (error) {
-				console.error('璁ら鎻愪氦澶辫触:', error);
-				uni.showToast({ title: '缃戠粶寮傚父锛岃绋嶅悗閲嶈瘯', icon: 'none' });
+				console.error('认领提交失败:', error);
+				uni.showToast({ title: '网络异常，请稍后重试', icon: 'none' });
 			}
 		})
 		.catch(() => {
-			uni.showToast({ title: '璇峰畬鍠勮棰嗕俊鎭?', icon: 'none' });
+			uni.showToast({ title: '请完善认领信息', icon: 'none' });
 		});
 };
 
